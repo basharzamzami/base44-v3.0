@@ -1,0 +1,435 @@
+/* Palantir Workshop Styles */
+.palantir-workshop {
+  height: 100vh;
+  background: #0b1320;
+  color: #b9c6d8;
+  font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  overflow: hidden;
+}
+
+.palantir-workshop.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background: #0b1320;
+}
+
+/* Header */
+.workshop-header {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  padding: 16px 24px;
+  backdrop-filter: blur(10px);
+}
+
+.workshop-header h2 {
+  color: #e6eef8;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Content */
+.workshop-content {
+  height: calc(100vh - 80px);
+  padding: 16px;
+  overflow: auto;
+}
+
+/* Object Grid */
+.object-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.object-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.object-card:hover {
+  border-color: rgba(11,116,255,0.3);
+  box-shadow: 0 4px 20px rgba(11,116,255,0.1);
+  transform: translateY(-2px);
+}
+
+.object-card.selected {
+  border-color: #0b74ff;
+  background: linear-gradient(180deg, rgba(11,116,255,0.1), transparent);
+  box-shadow: 0 0 20px rgba(11,116,255,0.2);
+}
+
+.object-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0b74ff, #00b37d);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.object-card:hover::before,
+.object-card.selected::before {
+  opacity: 1;
+}
+
+.object-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.object-content h4 {
+  color: #e6eef8;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.object-content p {
+  color: #95a0ac;
+  font-size: 13px;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.object-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.object-date {
+  color: #95a0ac;
+}
+
+/* Graph Canvas */
+.graph-canvas {
+  height: 100%;
+  background: #0f1a2b;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Interactive D3 Graph */
+.interactive-d3-graph {
+  position: relative;
+  height: 100%;
+}
+
+.graph-controls {
+  background: rgba(15, 26, 43, 0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.graph-info {
+  background: rgba(15, 26, 43, 0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Workflow Steps */
+.workflow-steps-container {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.workflow-step {
+  background: #152131;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 8px 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.workflow-step:hover {
+  border-color: rgba(11,116,255,0.3);
+  background: #1a2a3a;
+}
+
+.workflow-step.selected {
+  border-color: #0b74ff;
+  background: linear-gradient(90deg, rgba(11,116,255,0.1), transparent);
+}
+
+.workflow-step.dragging {
+  opacity: 0.5;
+  transform: rotate(5deg);
+}
+
+.workflow-step.drop-target {
+  border-color: #0b74ff;
+  background: rgba(11,116,255,0.1);
+}
+
+/* Object Panel */
+.interactive-object-panel {
+  height: 100%;
+  background: #0b1320;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.interactive-object-panel.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  border-radius: 0;
+}
+
+.panel-header {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+.panel-content {
+  flex: 1;
+  overflow: auto;
+  background: #0f1a2b;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(11, 19, 32, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Ant Design Overrides */
+.palantir-workshop .ant-card {
+  background: #152131;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+.palantir-workshop .ant-card-head {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.palantir-workshop .ant-card-head-title {
+  color: #e6eef8;
+  font-weight: 600;
+}
+
+.palantir-workshop .ant-table {
+  background: transparent;
+}
+
+.palantir-workshop .ant-table-thead > tr > th {
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: #b9c6d8;
+  font-weight: 600;
+}
+
+.palantir-workshop .ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: #b9c6d8;
+}
+
+.palantir-workshop .ant-table-tbody > tr:hover > td {
+  background: rgba(255,255,255,0.05);
+}
+
+.palantir-workshop .ant-btn {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.palantir-workshop .ant-btn-primary {
+  background: #0b74ff;
+  border-color: #0b74ff;
+}
+
+.palantir-workshop .ant-btn-primary:hover {
+  background: #0056cc;
+  border-color: #0056cc;
+}
+
+.palantir-workshop .ant-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #b9c6d8;
+}
+
+.palantir-workshop .ant-input:focus {
+  border-color: #0b74ff;
+  box-shadow: 0 0 0 2px rgba(11,116,255,0.2);
+}
+
+.palantir-workshop .ant-select-selector {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: #b9c6d8 !important;
+}
+
+.palantir-workshop .ant-tabs-tab {
+  color: #95a0ac;
+}
+
+.palantir-workshop .ant-tabs-tab-active {
+  color: #e6eef8;
+}
+
+.palantir-workshop .ant-tabs-ink-bar {
+  background: #0b74ff;
+}
+
+.palantir-workshop .ant-drawer-content {
+  background: #0b1320;
+}
+
+.palantir-workshop .ant-drawer-header {
+  background: #152131;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.palantir-workshop .ant-drawer-title {
+  color: #e6eef8;
+}
+
+.palantir-workshop .ant-modal-content {
+  background: #152131;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.palantir-workshop .ant-modal-header {
+  background: #0f1a2b;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.palantir-workshop .ant-modal-title {
+  color: #e6eef8;
+}
+
+.palantir-workshop .ant-form-item-label > label {
+  color: #b9c6d8;
+}
+
+/* D3 Graph Styles */
+.interactive-d3-graph .node circle {
+  stroke: #fff;
+  stroke-width: 2px;
+  cursor: pointer;
+}
+
+.interactive-d3-graph .node text {
+  fill: #b9c6d8;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.interactive-d3-graph .link {
+  stroke: #95a0ac;
+  stroke-opacity: 0.6;
+  cursor: pointer;
+}
+
+.interactive-d3-graph .link:hover {
+  stroke: #0b74ff;
+  stroke-opacity: 1;
+}
+
+.interactive-d3-graph .node:hover circle {
+  stroke: #0b74ff;
+  stroke-width: 3px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.object-card {
+  animation: fadeIn 0.3s ease;
+}
+
+.workflow-step {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .object-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .object-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .workshop-content {
+    padding: 8px;
+  }
+  
+  .workshop-header {
+    padding: 12px 16px;
+  }
+}

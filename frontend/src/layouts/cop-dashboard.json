@@ -1,0 +1,233 @@
+{
+  "pageId": "cop_dashboard_v1",
+  "meta": { 
+    "title": "Common Operating Picture", 
+    "description": "COP with map, KPIs, filters, table" 
+  },
+  "layout": {
+    "topNav": { 
+      "component": "TopNavBar", 
+      "props": { 
+        "workspaceName": "Ops HQ", 
+        "user": {"name": "Alex Kim"},
+        "notificationsCount": 3,
+        "quickSearchEnabled": true
+      } 
+    },
+    "leftRail": { 
+      "component": "LeftRail", 
+      "props": { 
+        "activeItem": "cop",
+        "collapsed": false
+      } 
+    },
+    "main": {
+      "grid": {
+        "columns": 12,
+        "areas": [
+          { 
+            "name": "map", 
+            "startCol": 1, 
+            "endCol": 8, 
+            "startRow": 1, 
+            "endRow": 6, 
+            "component": "MapWidget", 
+            "props": {
+              "layers": [
+                {"id": "assets", "name": "Assets", "enabled": true, "type": "geojson"},
+                {"id": "shipments", "name": "Shipments", "enabled": true, "type": "geojson"},
+                {"id": "alerts", "name": "Alerts", "enabled": true, "type": "geojson"}
+              ],
+              "center": {"lat": 37.7749, "lng": -122.4194},
+              "zoom": 10,
+              "height": "500px"
+            } 
+          },
+          { 
+            "name": "metrics", 
+            "startCol": 8, 
+            "endCol": 13, 
+            "startRow": 1, 
+            "endRow": 2, 
+            "component": "MetricCardGrid", 
+            "props": {
+              "metrics": [
+                {
+                  "id": "m1",
+                  "label": "Delayed Shipments",
+                  "value": 12,
+                  "delta": "+3",
+                  "trend": "up",
+                  "color": "var(--danger)",
+                  "threshold": {"warning": 10, "danger": 15}
+                },
+                {
+                  "id": "m2",
+                  "label": "Capacity Utilization",
+                  "value": 84,
+                  "unit": "%",
+                  "delta": "+5%",
+                  "trend": "up",
+                  "color": "var(--accent)",
+                  "threshold": {"warning": 80, "danger": 95}
+                },
+                {
+                  "id": "m3",
+                  "label": "Active Alerts",
+                  "value": 7,
+                  "delta": "-2",
+                  "trend": "down",
+                  "color": "var(--warning)"
+                },
+                {
+                  "id": "m4",
+                  "label": "Revenue Recovery",
+                  "value": "$2.4M",
+                  "delta": "+12%",
+                  "trend": "up",
+                  "color": "var(--accent)"
+                }
+              ]
+            } 
+          },
+          { 
+            "name": "filters", 
+            "startCol": 8, 
+            "endCol": 13, 
+            "startRow": 2, 
+            "endRow": 5, 
+            "component": "FilterListWidget", 
+            "props": {
+              "filters": [
+                {
+                  "id": "f_region",
+                  "type": "select",
+                  "label": "Region",
+                  "options": [
+                    {"value": "north", "label": "North"},
+                    {"value": "south", "label": "South"},
+                    {"value": "east", "label": "East"},
+                    {"value": "west", "label": "West"}
+                  ]
+                },
+                {
+                  "id": "f_date",
+                  "type": "date",
+                  "label": "Date Range"
+                },
+                {
+                  "id": "f_status",
+                  "type": "select",
+                  "label": "Status",
+                  "options": [
+                    {"value": "active", "label": "Active"},
+                    {"value": "warning", "label": "Warning"},
+                    {"value": "danger", "label": "Danger"}
+                  ]
+                },
+                {
+                  "id": "f_severity",
+                  "type": "range",
+                  "label": "Severity",
+                  "min": 0,
+                  "max": 100
+                }
+              ]
+            } 
+          },
+          { 
+            "name": "tasks", 
+            "startCol": 8, 
+            "endCol": 13, 
+            "startRow": 5, 
+            "endRow": 6, 
+            "component": "TaskInbox", 
+            "props": {
+              "tasks": [
+                {
+                  "id": "task-1",
+                  "title": "Review Denial #12345",
+                  "priority": "high",
+                  "due": "2h",
+                  "assignee": "Alex Kim"
+                },
+                {
+                  "id": "task-2", 
+                  "title": "Approve Appeal Packet",
+                  "priority": "medium",
+                  "due": "4h",
+                  "assignee": "Sarah Chen"
+                }
+              ]
+            } 
+          },
+          { 
+            "name": "table", 
+            "startCol": 1, 
+            "endCol": 13, 
+            "startRow": 6, 
+            "endRow": 10, 
+            "component": "ObjectTable", 
+            "props": { 
+              "columns": [
+                {"id": "c1", "label": "ID", "width": "100px"},
+                {"id": "c2", "label": "Name", "width": "200px"},
+                {"id": "c3", "label": "Status", "width": "120px"},
+                {"id": "c4", "label": "Location", "width": "150px"},
+                {"id": "c5", "label": "Priority", "width": "100px"},
+                {"id": "c6", "label": "Last Updated", "width": "150px"}
+              ], 
+              "rows": [
+                {
+                  "id": "obj-1",
+                  "c1": "H-001",
+                  "c2": "Hospital Alpha",
+                  "c3": "Active",
+                  "c4": "San Francisco, CA",
+                  "c5": "High",
+                  "c6": "2 min ago"
+                },
+                {
+                  "id": "obj-2", 
+                  "c1": "S-002",
+                  "c2": "Shipment Beta",
+                  "c3": "Warning",
+                  "c4": "Oakland, CA",
+                  "c5": "Medium",
+                  "c6": "15 min ago"
+                },
+                {
+                  "id": "obj-3",
+                  "c1": "A-003", 
+                  "c2": "Alert Gamma",
+                  "c3": "Danger",
+                  "c4": "Berkeley, CA",
+                  "c5": "Critical",
+                  "c6": "1 hour ago"
+                }
+              ]
+            } 
+          }
+        ]
+      }
+    },
+    "modals": [
+      { 
+        "id": "panel_view", 
+        "component": "ObjectPanelView", 
+        "props": {"open": false}, 
+        "mountPoint": "rightSlide" 
+      },
+      { 
+        "id": "playbook", 
+        "component": "PlaybookRunnerModal", 
+        "props": {"open": false}, 
+        "mountPoint": "centerModal" 
+      }
+    ],
+    "footer": { 
+      "component": "FooterBar", 
+      "props": {"version": "0.9.0-beta"} 
+    }
+  }
+}

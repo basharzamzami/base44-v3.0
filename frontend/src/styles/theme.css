@@ -1,0 +1,361 @@
+/* Mini-Palantir Enterprise Design System */
+/* Dark, high-contrast data UI with compact information density */
+
+:root {
+  /* Colors - Dark Theme */
+  --bg-900: #0b1320;     /* page background */
+  --surface-800: #0f1a2b; /* panels */
+  --surface-700: #152131;
+  --muted: #95a0ac;
+  --text-1: #e6eef8;     /* head values */
+  --text-2: #b9c6d8;     /* secondary */
+  --primary: #0b74ff;
+  --accent: #00b37d;
+  --warning: #ff9f00;
+  --danger: #ff4d4f;
+  --glass: rgba(255,255,255,0.04);
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --h1-size: 20px;
+  --h2-size: 16px;
+  --body-size: 13px;
+  --mono-size: 12px;
+
+  /* Spacing (8px grid) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Elevation / shadows */
+  --shadow-sm: 0 1px 2px rgba(2,6,23,0.6);
+  --shadow-lg: 0 10px 30px rgba(2,6,23,0.6);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Borders */
+  --border-1: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Global Layout */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg-900);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: 1.4;
+}
+
+/* App Shell Grid Layout */
+.app-shell {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  grid-template-rows: 56px 1fr;
+  grid-template-areas:
+    "nav nav"
+    "rail main";
+  min-height: 100vh;
+}
+
+/* Top Navigation */
+.top-nav {
+  grid-area: nav;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-md);
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border-bottom: var(--border-1);
+  backdrop-filter: blur(10px);
+}
+
+/* Left Rail Navigation */
+.left-rail {
+  grid-area: rail;
+  border-right: var(--border-1);
+  padding: var(--space-sm);
+  background: var(--surface-800);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+/* Main Canvas */
+.main-canvas {
+  grid-area: main;
+  padding: var(--space-md);
+  overflow: auto;
+  background: var(--bg-900);
+}
+
+/* Card Component */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  border: var(--border-1);
+  padding: var(--space-sm);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+  box-shadow: var(--shadow-lg);
+}
+
+/* KPI Component */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi .value {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.2;
+}
+
+.kpi .label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Table Component */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-2);
+  font-size: var(--body-size);
+}
+
+.table th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-bottom: var(--border-1);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table td {
+  padding: 10px;
+  border-bottom: 1px dashed rgba(255,255,255,0.02);
+  vertical-align: top;
+}
+
+.table tr:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Button Styles */
+.btn {
+  background: var(--primary);
+  color: var(--text-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--body-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.btn:hover {
+  background: #0a6beb;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--glass);
+  color: var(--text-2);
+  border: var(--border-1);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* Input Styles */
+.input {
+  background: var(--surface-700);
+  border: var(--border-1);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--text-1);
+  font-size: var(--body-size);
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(11, 116, 255, 0.2);
+}
+
+/* Status Indicators */
+.status-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.status-warning {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.status-danger {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.status-muted {
+  color: var(--muted);
+}
+
+/* Metric Card Grid */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+/* Filter List */
+.filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.filter-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Activity Feed */
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s ease;
+}
+
+.activity-item:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Responsive Design */
+@media (max-width: 1199px) {
+  .app-shell {
+    grid-template-columns: 60px 1fr;
+  }
+  
+  .left-rail {
+    padding: var(--space-xs);
+  }
+  
+  .main-canvas {
+    padding: var(--space-sm);
+  }
+}
+
+@media (max-width: 767px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 56px 1fr;
+    grid-template-areas:
+      "nav"
+      "main";
+  }
+  
+  .left-rail {
+    display: none; /* Mobile: hide rail, use bottom nav */
+  }
+  
+  .main-canvas {
+    padding: var(--space-xs);
+  }
+  
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --text-1: #ffffff;
+    --text-2: #ffffff;
+    --muted: #cccccc;
+    --border-1: 2px solid rgba(255,255,255,0.2);
+  }
+}
+
+/* Focus Styles */
+*:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-2);
+}
